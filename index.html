@@ -147,11 +147,13 @@ async function start() {
     const order = compose(s, m, crypto.getRandomValues(new Uint32Array(1))[0]), blob = new Blob(build(bytes, s, order, m), { type: 'audio/mpeg' });
     if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob); night = { s, m, blob, order }; audio.loop = false; audio.src = url;
     if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: s.name, artist: 'Auntie Naa', album: `Fades out after ${m} minutes` });
-    await audio.play(); darkAt = Date.now() + 25000; say(`Auntie Naa has a fresh mix for you. It starts fading ${Math.round(Math.min(15, m * .3))} minutes before the end.`);
+    await audio.play(); track('sound_play', s.id, m); darkAt = Date.now() + 25000; say(`Auntie Naa has a fresh mix for you. It starts fading ${Math.round(Math.min(15, m * .3))} minutes before the end.`);
   } catch (e) { if (job !== busy) return; if (night && e.name === 'NotAllowedError') say('It’s ready. Press play once more.'); else { audio.removeAttribute('src'); audio.load(); night = null; say('The sound didn’t load. Check your connection and press play again.') } }
   draw();
 }
 const say = t => { $('say').textContent = t };
+/* Analytics events for Tag Manager: which sound and which timer, nothing about the person */
+const track = (event, id, m) => window.dataLayer?.push({ event, sound: id, minutes: m });
 const clock = t => { t = Math.max(0, Math.round(t)); return t >= 3600 ? `${t / 3600 | 0}:${String((t % 3600) / 60 | 0).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}` : `${t / 60 | 0}:${String(t % 60).padStart(2, '0')}` };
 const loading = () => !night && !audio.paused;
 function draw() {
@@ -168,7 +170,7 @@ $('times').innerHTML = TIMES.map(t => `<button class="chip" value="${t}">${t} mi
 $('list').innerHTML = SOUNDS.map(s => `<button value="${s.id}"><svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle class="d" cx="22" cy="22" r="21" fill="#3a161b"/><path d="${ICON[s.id]}" stroke="#e58a78" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>${s.name}</b><span>${s.about}</span><em><span class="dots">${[1, 2, 3].map(i => `<i class="${i <= s.proof ? 'on' : ''}"></i>`).join('')}</span>${PROOF[s.proof]}</em></div></button>`).join('');
 $('play').onclick = () => { if (loading()) { busy++; audio.pause(); say(''); } else if (!audio.paused) { audio.pause(); say('Paused.') } else if (night && audio.currentTime < night.m * 60 - 1) { darkAt = Date.now() + 25000; say(''); audio.play().catch(() => {}) } else start(); draw() };
 $('naa').onclick = () => $('play').click();
-$('list').onclick = e => { const b = e.target.closest('button'); if (!b) return; sound = SOUNDS.find(s => s.id === b.value); keep.set('sound', sound.id); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); start() };
+$('list').onclick = e => { const b = e.target.closest('button'); if (!b) return; sound = SOUNDS.find(s => s.id === b.value); keep.set('sound', sound.id); track('sound_chosen', sound.id, minutes); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); start() };
 $('times').onclick = e => { const b = e.target.closest('button'); if (!b) return; minutes = +b.value; keep.set('minutes', minutes); if (!audio.paused) start(); else { night = null; say('') } draw() };
 $('again').onclick = start;
 $('dark').onclick = () => { $('dark').classList.remove('on'); darkAt = Date.now() + 25000 };
@@ -183,7 +185,7 @@ $('save').onclick = async () => {
   draw();
 };
 for (const ev of ['play', 'pause', 'timeupdate']) audio.addEventListener(ev, draw);
-audio.addEventListener('ended', () => { say('Finished.'); draw() });
+audio.addEventListener('ended', () => { if (night) track('sound_finished', night.s.id, night.m); say('Finished.'); draw() });
 if ('mediaSession' in navigator) { navigator.mediaSession.setActionHandler('play', () => audio.play()); navigator.mediaSession.setActionHandler('pause', () => audio.pause()) }
 draw();
 </script></body></html>
