@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>An Evening with Auntie Naa</title>
+<meta name="claude:search" content="A bedtime music page hosted by Auntie Naa, an invented elephant musician in a coral headwrap who plays an Akan harp under the moon. Pick one of seven calm sounds, set a timer and press play: the page mixes a fresh session from ready-made parts and fades to silence. Each sound is labelled by how well research supports it. Dark red night scene. Also known as a sleep sounds app, sleep music player or ambient generator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:dark;--sky:#1c0c10;--deep:#12070a;--ink:#f3dcd2;--soft:#c79f97;--line:#4a2529;--moon:#f0b9a0;--rose:#e58a78}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--deep);color:var(--ink)}
+body{font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,44px)}h2{font-size:clamp(24px,4vw,32px)}
+p{margin:0}a{color:var(--rose)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--moon);outline-offset:3px}
+.stage{background:linear-gradient(#1c0c10,#4a1d21);text-align:center;padding-top:28px;overflow:hidden}
+.stage h1,.stage h1+p{padding:0 20px}.stage h1+p{color:var(--soft);margin:8px auto 0;max-width:44ch;text-wrap:balance}
+#naa{width:clamp(300px,90vw,440px);margin:10px auto 0;cursor:pointer}
+#naa svg{width:100%;height:auto;display:block;overflow:visible}
+#play{display:grid;place-items:center;width:88px;height:88px;margin:-22px auto 12px;border-radius:50%;background:var(--moon);color:#3a161b;padding:0}
+#play svg{width:44px;height:44px;fill:currentColor}
+/* She plays while the music plays: slow, small movements only */
+.trunk{transform-origin:200px 196px}.ear.l{transform-origin:150px 150px}.ear.r{transform-origin:250px 150px}
+.playing .trunk{animation:sway 7s ease-in-out infinite alternate}.playing .ear.l{animation:ear 9s ease-in-out infinite alternate}.playing .ear.r{animation:ear2 9s ease-in-out infinite alternate}
+.playing .strings path{animation:glow 5s ease-in-out infinite alternate}.playing .strings path:nth-child(2n){animation-delay:-2s}.playing .strings path:nth-child(3n){animation-delay:-3.4s}
+.playing .notes{opacity:1}.notes circle{opacity:0}.playing .notes circle{animation:rise 10s linear infinite}.playing .notes circle:nth-child(2){animation-delay:3.4s}.playing .notes circle:nth-child(3){animation-delay:6.6s}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(3deg)}}@keyframes ear{from{transform:rotate(-1.2deg)}to{transform:rotate(1.4deg)}}@keyframes ear2{from{transform:rotate(1.2deg)}to{transform:rotate(-1.4deg)}}@keyframes glow{from{opacity:.45}to{opacity:1}}@keyframes rise{0%{opacity:0;transform:translateY(0)}15%{opacity:.8}100%{opacity:0;transform:translateY(-190px)}}
+.robe{background:#5f2526;padding:0 20px 40px;position:relative}
+#now{font-weight:600;font-size:18px}#say{color:#e0b9ae;min-height:3.1em;max-width:40ch;margin:4px auto 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;background:#3a161b;border:1px solid #8d504b}
+.chip[aria-pressed=true]{background:var(--moon);border-color:var(--moon);color:#2a1013;font-weight:600}
+.chip:disabled{opacity:.45;cursor:default}
+.band{padding:clamp(32px,6vw,64px) max(20px,calc((100vw - 1040px)/2))}
+.sounds{background:var(--sky)}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 36px;margin-top:18px}
+.list button{display:grid;grid-template-columns:44px 1fr;gap:14px;text-align:left;padding:16px 0;border-top:1px solid var(--line);align-items:start;width:100%}
+.list svg{width:44px;height:44px}
+.list b{display:block;font-weight:600;font-size:17px}.list span{color:var(--soft);display:block}
+.list em{font-style:normal;font-size:14px;display:inline-flex;align-items:center;gap:7px;margin-top:6px;color:var(--ink)}
+.dots{display:inline-flex;gap:3px}.dots i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--moon)}.dots i.on{background:var(--moon)}
+.list button[aria-pressed=true] b{color:var(--moon)}.list button[aria-pressed=true] circle.d{fill:var(--moon)}
+.proof{background:var(--deep)}.proof .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:28px 40px;margin-top:22px}
+h3{font-size:17px;font-weight:600;margin:0 0 6px;display:flex;gap:9px;align-items:center}.proof p+p{margin-top:10px}
+.lead{max-width:62ch;color:var(--soft);margin-top:10px}
+.tips{background:#4a1d21}.tips ul{margin:16px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px 40px}
+.small{font-size:14px;color:var(--soft);margin-top:26px;max-width:70ch}
+#dark{position:fixed;inset:0;z-index:9;background:#000;color:#6d3a36;display:grid;place-content:center;text-align:center;width:100%;font-size:18px;opacity:0;visibility:hidden;transition:opacity 2s,visibility 2s}
+#dark.on{opacity:1;visibility:visible}#dark b{font:400 44px "Young Serif",serif;display:block}
+@media(prefers-reduced-motion:reduce){#dark{transition:none}#naa *{animation:none!important}}
+</style></head><body>
+<main>
+<section class="stage">
+  <h1>An Evening with Auntie Naa</h1><p>The sleep music goddess. She and her night orchestra will play you to sleep.</p>
+  <div id="naa"><svg viewBox="0 0 400 440" role="img" aria-label="Auntie Naa, an elephant in a coral headwrap, playing a harp with her trunk in front of the moon">
+<!-- Auntie Naa, an original character: an elephant who plays the seprewa, the Akan harp-lute. -->
+<defs><linearGradient id="nm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffdcc6"/><stop offset="1" stop-color="#dd937c"/></linearGradient><linearGradient id="nr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f3d3b"/><stop offset="1" stop-color="#5f2526"/></linearGradient>
+<clipPath id="nh"><path d="M200 92c-46 0-68 34-66 74 2 32 18 58 40 68 14 6 38 6 52 0 22-10 38-36 40-68 2-40-20-74-66-74z"/></clipPath></defs>
+<g class="stars" fill="#c98d7e"><circle cx="26" cy="36" r="2.2"/><circle cx="8" cy="120" r="1.5"/><circle cx="372" cy="30" r="1.7"/><circle cx="392" cy="112" r="2.2"/><circle cx="-70" cy="70" r="1.8"/><circle cx="-160" cy="140" r="2.2"/><circle cx="470" cy="60" r="2"/><circle cx="570" cy="130" r="1.8"/></g>
+<circle cx="200" cy="176" r="150" fill="url(#nm)"/><g fill="#cf8370" opacity=".45"><ellipse cx="96" cy="98" rx="22" ry="17"/><circle cx="318" cy="112" r="12"/><circle cx="288" cy="62" r="7"/></g>
+<circle cx="200" cy="176" r="160" fill="none" stroke="#6b3230" stroke-width="3"/><circle id="ring" cx="200" cy="176" r="160" fill="none" stroke="#ffdcc6" stroke-width="3" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 200 176)"/>
+<path pointer-events="none" fill="url(#nr)" d="M200 226C146 226 108 246 86 284C58 334 46 372-24 398C-112 424-300 436-738 441H1138C700 436 512 424 424 398C354 372 342 334 314 284C292 246 254 226 200 226z"/>
+<g class="ear l"><path fill="#7a5a62" d="M150 122C116 84 58 88 42 146C30 198 58 252 104 254C132 254 148 232 152 206z"/><path fill="#b9756e" d="M138 136C112 108 72 112 60 154C52 194 74 232 104 234C124 234 136 218 140 198z"/><circle cx="60" cy="228" r="8" fill="#ffdcc6"/></g>
+<g class="ear r"><path fill="#7a5a62" d="M250 122C284 84 342 88 358 146C370 198 342 252 296 254C268 254 252 232 248 206z"/><path fill="#b9756e" d="M262 136C288 108 328 112 340 154C348 194 326 232 296 234C276 234 264 218 260 198z"/><circle cx="340" cy="228" r="8" fill="#ffdcc6"/></g>
+<path fill="#6d5058" d="M144 180h112c4 26-4 44-14 54-20 14-64 14-84 0-10-10-18-28-14-54z"/><path fill="#8a6870" d="M200 92c-46 0-68 34-66 74 2 32 18 58 40 68 14 6 38 6 52 0 22-10 38-36 40-68 2-40-20-74-66-74z"/><g clip-path="url(#nh)"><path fill="#9b7880" d="M240 80h50v170h-62c28-50 28-110 12-170z"/><g fill="#c47a72" opacity=".6"><ellipse cx="156" cy="198" rx="13" ry="8"/><ellipse cx="244" cy="198" rx="13" ry="8"/></g></g>
+<g fill="none" stroke="#2a0f13" stroke-width="3" stroke-linecap="round"><path d="M150 172c6 8 20 8 26 0M224 172c6 8 20 8 26 0"/><path stroke-width="2" d="M151 176l-5 4M157 179l-3 5M249 176l5 4M243 179l3 5"/><path stroke-width="2.4" stroke="#5a3f46" d="M150 152c6-5 16-6 22-2M228 150c6-4 16-3 22 2"/></g>
+<path fill="#b5493f" d="M134 134C112 84 142 36 200 34C258 32 290 82 266 134C228 110 172 110 134 134z"/><path fill="#d0675a" d="M236 46c14-32 52-36 58-12 5 22-18 38-44 40z"/><path fill="#c1574b" d="M244 66c30-14 60-4 54 18-6 20-32 18-52 2z"/><path fill="#8f342f" d="M134 134c38-24 94-24 132 0 4-8 6-15 7-22-42-24-104-24-146 0 1 7 3 14 7 22z"/><g fill="none" stroke="#e58a78" stroke-width="2.4" stroke-linecap="round"><path d="M130 98c16-34 50-54 100-56M150 94c18-24 48-38 88-40M184 90c16-14 36-22 62-24"/></g><g fill="#ffdcc6"><circle cx="156" cy="116" r="3"/><circle cx="178" cy="110" r="3"/><circle cx="200" cy="108" r="3"/><circle cx="222" cy="110" r="3"/><circle cx="244" cy="116" r="3"/></g>
+<g class="notes" fill="#ffe9da" opacity="0"><circle cx="150" cy="262" r="4"/><circle cx="118" cy="272" r="3"/><circle cx="232" cy="268" r="3.4"/></g>
+<g class="sleeves"><path fill="#7d3433" d="M92 276C66 300 62 338 88 352c18 8 38 2 42-12 4-12-6-20-14-30-8-12-10-24-24-34z"/><path fill="#7d3433" d="M308 276c26 24 34 62 16 84-12 14-34 12-38 0-4-14 8-22 12-36 4-16 0-30 10-48z"/><g fill="none" stroke="#9c4a44" stroke-width="2" stroke-linecap="round"><path d="M84 292C68 312 68 334 84 346M318 288C334 310 336 338 324 356"/></g></g>
+<g class="harp"><path fill="none" stroke="#c98a55" stroke-width="10" stroke-linecap="round" d="M240 366C150 382 82 344 80 250"/><path fill="none" stroke="#f0c08a" stroke-width="2" stroke-linecap="round" d="M150 364C108 348 82 312 77 262"/>
+<g class="strings" stroke="#ffe9da" stroke-width="1.6"><path d="M81 262L262 304M83 279L262 308M88 296L262 312M96 312L262 316M107 327L262 320M121 341L262 324"/></g>
+<path fill="#8a4a30" d="M212 338l104-12 10 52-106 14z"/><path fill="#e2ab83" d="M208 332l108-14 4 14-106 15z"/><path fill="#c98a55" d="M214 347l106-15 6 44-106 14z"/><circle cx="246" cy="366" r="7" fill="#5a2a1c"/><path fill="#5a2a1c" d="M258 298h8l3 34h-14z"/></g>
+<g class="hands"><path fill="#8a6870" d="M100 322c14-6 32 2 34 16 2 12-10 20-24 18-14-2-22-26-10-34z"/><g fill="#ffdcc6"><ellipse cx="122" cy="330" rx="4" ry="3"/><ellipse cx="130" cy="339" rx="3" ry="4"/></g>
+<path fill="#8a6870" d="M322 326c-14-8-34-2-36 12-2 12 10 20 24 18 14 0 24-22 12-30z"/><g fill="#ffdcc6"><ellipse cx="298" cy="331" rx="4" ry="3"/><ellipse cx="290" cy="340" rx="3" ry="4"/></g></g>
+<g class="trunk"><path fill="#8a6870" d="M172 188C172 230 190 256 182 284C176 302 162 306 150 300C142 298 138 308 146 314C166 326 196 318 208 292C220 262 228 230 228 188z"/><path fill="#9b7880" d="M227 200C216 236 212 264 200 292C192 308 178 316 164 318C186 320 200 310 208 292C218 266 226 236 227 200z"/><g fill="none" stroke="#6b4c55" stroke-width="2" stroke-linecap="round"><path d="M182 214c10 4 22 4 32 0M186 230c9 4 19 4 28 0M190 246c7 4 15 4 22 1M190 262c6 4 13 5 19 3M186 277c5 5 11 7 17 6"/></g></g>
+  </svg></div>
+  <div class="robe"><button id="play" aria-label="Play"><svg viewBox="0 0 44 44" aria-hidden="true"><path id="gp" d="M14 7v30l25-15z"/><path id="gs" d="M10 8h9v28h-9zM25 8h9v28h-9z" visibility="hidden"/></svg></button>
+  <p id="now"></p><p id="say" role="status">Press play and close your eyes.</p>
+  <div class="row" id="times" role="group" aria-label="Fade out after"></div>
+  <div class="row"><button class="chip" id="again" disabled>Mix it again</button><button class="chip" id="save" disabled>Save as MP3</button></div></div>
+</section>
+<section class="band sounds"><h2>What her orchestra plays</h2><p class="lead">The dots show how much research stands behind each kind of sound. None of these exact recordings has been tested.</p><div class="list" id="list"></div></section>
+<section class="band proof"><h2>What research says</h2>
+  <p class="lead">Slow, soft music without words has the best support, and it is how people rate their own sleep that improves. Machines that measure sleep have mostly not shown a change.</p>
+  <div class="cols">
+    <div><h3><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span>Backed by trials</h3><p>A <a href="https://pubmed.ncbi.nlm.nih.gov/36000763/">2022 Cochrane review</a> pooled 13 trials with 1,007 adults who had insomnia. Those who listened to music for 25 to 60 minutes a day rated their sleep better, with moderate certainty. Three small trials that measured sleep with devices found no clear gain.</p><p>In <a href="https://pubmed.ncbi.nlm.nih.gov/33880759/">five trials with people over 60</a>, calm music helped, and so did keeping it up for more than four weeks.</p></div>
+    <div><h3><span class="dots"><i class="on"></i><i class="on"></i><i></i></span>Early signs</h3><p>Music mixed with sounds such as waves or rain helped in four of six studies, but the <a href="https://pubmed.ncbi.nlm.nih.gov/34964434/">review of them</a> found no strong evidence overall.</p><p>In a <a href="https://cris.unibo.it/handle/11585/1030039">sleep lab study of 22 people</a>, very slow five-note-scale melodies, one note every five seconds, brought sleep sooner than silence.</p></div>
+    <div><h3><span class="dots"><i class="on"></i><i></i><i></i></span>Experiment</h3><p>These are ideas, not proven. Drones and ambient music are the most common thing on <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9847986">sleep playlists</a>, but popular isn’t the same as tested.</p><p>Steady noise needs care: in a <a href="https://almanac.upenn.edu/articles/pink-noise-reduces-rem-sleep-and-may-harm-sleep-quality">lab study of 25 adults</a>, pink noise all night cut dream sleep by about 19 minutes. That is why Auntie Naa always fades out.</p></div>
+  </div>
+  <p class="small">Catchy tunes can backfire: in a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8641138">study of 48 adults</a>, songs that stuck in the head went with worse sleep. Auntie Naa’s melodies wander and never repeat a hook. This page isn’t medical care. If you sleep badly for weeks, talk to a doctor. The noise researchers also advise against steady noise for babies and toddlers.</p></section>
+<section class="band tips"><h2>Before you put the phone down</h2><ul>
+  <li>Set the volume low, then lock the screen. The fade is part of the sound, so it needs nothing from the page.</li>
+  <li>If your phone stops the sound when it locks, press Save as MP3 and play the file in your music app.</li>
+  <li>The first play of a sound downloads about 8 MB. After that this browser keeps it, so playing it again uses no data for the music.</li></ul>
+  <p class="small">Auntie Naa is a made-up character. She isn’t a real person or a figure from any faith, and she has no link to anyone who uses that name. AI made her music once: Claude wrote the harmonies, the rules for the melodies and the code that turns them into sound. Your browser picks and joins the parts each night, so no AI runs while you listen.</p></section>
+</main>
+<button id="dark" aria-label="Show the player"><span><b id="left"></b>until silence. Tap to see Auntie Naa.</span></button>
+<script type="module">
+import { compose, build } from './mix.js';
+const VERSION = 1, $ = id => document.getElementById(id);
+const PROOF = { 3: 'Backed by trials', 2: 'Early signs', 1: 'Experiment' };
+/* units: how much melody each ready-made part has. unitFrames: length of a part in 36 ms frames. */
+const SOUNDS = [
+  { id: 'slow-keys', name: 'Slow keys', about: 'Soft piano far apart over a warm hum.', proof: 3, unitFrames: 1833, units: [1, 1, .9, .9, .8, .7, .6, .5, .4, .3, 0, 0] },
+  { id: 'five-notes', name: 'Five slow notes', about: 'One bell-like note every five seconds.', proof: 2, unitFrames: 1667, units: Array(12).fill(1) },
+  { id: 'slow-tide', name: 'Slow tide', about: 'Waves coming in, with piano behind them.', proof: 2, unitFrames: 1806, units: [.9, .9, .8, .7, .6, .6, .5, .4, .3, .2, 0, 0] },
+  { id: 'roof-rain', name: 'Rain on the roof', about: 'Steady rain and slow keys in a minor mood.', proof: 2, unitFrames: 1790, units: [1, .9, .8, .7, .6, .6, .5, .4, .3, .2, 0, 0] },
+  { id: 'thumb-piano', name: 'Thumb piano by lamplight', about: 'A gentle kalimba going round in circles.', proof: 1, unitFrames: 1833, units: [.9, .8, .8, .7, .6, .6, .5, .5, .4, .3, 0, 0] },
+  { id: 'low-choir', name: 'Low choir', about: 'Hushed voices on long chords. No tune.', proof: 1, unitFrames: 2000, units: Array(10).fill(1) },
+  { id: 'deep-hush', name: 'Deep hush', about: 'A dark, steady hush with one slow chord.', proof: 1, unitFrames: 2000, units: Array(10).fill(1) }
+];
+const ICON = { 'slow-keys': 'M13 13v18M19 13v18M25 13v18M31 13v18', 'five-notes': 'M11 27h.1M17 20h.1M22 25h.1M28 16h.1M34 22h.1', 'slow-tide': 'M9 19q4-5 8 0t8 0 8 0M9 27q4-5 8 0t8 0 8 0', 'roof-rain': 'M10 19l12-8 12 8M15 24l-2 6M22 24l-2 6M29 24l-2 6', 'thumb-piano': 'M12 29h20M15 29V18M20 29V13M25 29V15M30 29V20', 'low-choir': 'M10 17h24M13 22h18M10 27h24', 'deep-hush': 'M12 26a10 10 0 0 1 20 0M17 26a5 5 0 0 1 10 0' };
+const TIMES = [15, 30, 45, 60, 90];
+const keep = { get(k, d) { try { return localStorage.getItem('sleep-' + k) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem('sleep-' + k, v) } catch {} } };
+let sound = SOUNDS.find(s => s.id === keep.get('sound')) || SOUNDS[0], minutes = TIMES.includes(+keep.get('minutes')) ? +keep.get('minutes') : 45;
+let night = null, busy = 0, url = '', darkAt = 0;
+const audio = new Audio(); audio.preload = 'auto';
+
+/* The downloaded parts stay in this browser */
+const store = new Promise(done => { try { const q = indexedDB.open('sleep-parts', 1); q.onupgradeneeded = () => q.result.createObjectStore('p'); q.onsuccess = () => done(q.result); q.onerror = () => done(null) } catch { done(null) } });
+const cached = async key => { const db = await store; return db && new Promise(r => { const q = db.transaction('p').objectStore('p').get(key); q.onsuccess = () => r(q.result || null); q.onerror = () => r(null) }) };
+const remember = async (key, v) => { const db = await store; try { db?.transaction('p', 'readwrite').objectStore('p').put(v, key) } catch {} };
+async function parts(s, tell) {
+  const key = s.id + '@' + VERSION, size = s.unitFrames * s.units.length * 360, old = await cached(key);
+  if (old?.length === size) return old;
+  const res = await fetch(`audio/${s.id}.mp3`); if (!res.ok) throw new Error('HTTP ' + res.status);
+  const out = new Uint8Array(size), read = res.body.getReader(); let n = 0;
+  for (;;) { const { done, value } = await read.read(); if (done) break; if (n + value.length > size) throw new Error('unexpected size'); out.set(value, n); n += value.length; tell(n / size) }
+  if (n !== size) throw new Error('cut short'); remember(key, out); return out;
+}
+/* A moment of silence, played inside the tap, so the phone lets the music start once it is ready */
+const hush = (() => { const b = new Uint8Array(44 + 8000), v = new DataView(b.buffer), w = (o, s) => [...s].forEach((c, i) => b[o + i] = c.charCodeAt(0)); w(0, 'RIFF'); v.setUint32(4, 8036, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, 8000, true); b.fill(128, 44); return URL.createObjectURL(new Blob([b], { type: 'audio/wav' })) })();
+
+async function start() {
+  const job = ++busy, s = sound, m = minutes; night = null; audio.loop = true; audio.src = hush; audio.play().catch(() => {}); draw(); say('Auntie Naa is getting ready…');
+  try {
+    const bytes = await parts(s, p => job === busy && say(`Auntie Naa is getting ready… ${Math.round(p * 100)}%`)); if (job !== busy) return;
+    const order = compose(s, m, crypto.getRandomValues(new Uint32Array(1))[0]), blob = new Blob(build(bytes, s, order, m), { type: 'audio/mpeg' });
+    if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob); night = { s, m, blob, order }; audio.loop = false; audio.src = url;
+    if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: s.name, artist: 'Auntie Naa', album: `Fades out after ${m} minutes` });
+    await audio.play(); darkAt = Date.now() + 25000; say(`Auntie Naa has a fresh mix for you. It starts fading ${Math.round(Math.min(15, m * .3))} minutes before the end.`);
+  } catch (e) { if (job !== busy) return; if (night && e.name === 'NotAllowedError') say('It’s ready. Press play once more.'); else { audio.removeAttribute('src'); audio.load(); night = null; say('The sound didn’t load. Check your connection and press play again.') } }
+  draw();
+}
+const say = t => { $('say').textContent = t };
+const clock = t => { t = Math.max(0, Math.round(t)); return t >= 3600 ? `${t / 3600 | 0}:${String((t % 3600) / 60 | 0).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}` : `${t / 60 | 0}:${String(t % 60).padStart(2, '0')}` };
+const loading = () => !night && !audio.paused;
+function draw() {
+  const on = !audio.paused, len = night ? night.m * 60 : 1, left = night ? len - audio.currentTime : minutes * 60;
+  $('gp').setAttribute('visibility', on ? 'hidden' : 'visible'); $('gs').setAttribute('visibility', on ? 'visible' : 'hidden'); $('play').setAttribute('aria-label', on ? 'Pause' : 'Play'); $('naa').classList.toggle('playing', on && !!night && !$('dark').classList.contains('on'));
+  $('ring').setAttribute('stroke-dasharray', `${night ? Math.max(0, 100 * left / len) : 0} 100`);
+  $('now').textContent = night ? `${night.s.name}, ${clock(left)} left` : `${sound.name}, ${minutes} minutes`; $('left').textContent = clock(left);
+  $('again').disabled = !night; $('save').disabled = !night || $('save').dataset.off === '1';
+  if (on && night && Date.now() > darkAt) $('dark').classList.add('on'); if (!on) $('dark').classList.remove('on');
+  for (const b of $('times').children) b.setAttribute('aria-pressed', +b.value === minutes);
+  for (const b of $('list').children) b.setAttribute('aria-pressed', b.value === sound.id);
+}
+$('times').innerHTML = TIMES.map(t => `<button class="chip" value="${t}">${t} min</button>`).join('');
+$('list').innerHTML = SOUNDS.map(s => `<button value="${s.id}"><svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle class="d" cx="22" cy="22" r="21" fill="#3a161b"/><path d="${ICON[s.id]}" stroke="#e58a78" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>${s.name}</b><span>${s.about}</span><em><span class="dots">${[1, 2, 3].map(i => `<i class="${i <= s.proof ? 'on' : ''}"></i>`).join('')}</span>${PROOF[s.proof]}</em></div></button>`).join('');
+$('play').onclick = () => { if (loading()) { busy++; audio.pause(); say(''); } else if (!audio.paused) { audio.pause(); say('Paused.') } else if (night && audio.currentTime < night.m * 60 - 1) { darkAt = Date.now() + 25000; say(''); audio.play().catch(() => {}) } else start(); draw() };
+$('naa').onclick = () => $('play').click();
+$('list').onclick = e => { const b = e.target.closest('button'); if (!b) return; sound = SOUNDS.find(s => s.id === b.value); keep.set('sound', sound.id); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); start() };
+$('times').onclick = e => { const b = e.target.closest('button'); if (!b) return; minutes = +b.value; keep.set('minutes', minutes); if (!audio.paused) start(); else { night = null; say('') } draw() };
+$('again').onclick = start;
+$('dark').onclick = () => { $('dark').classList.remove('on'); darkAt = Date.now() + 25000 };
+addEventListener('pointerdown', () => { darkAt = Date.now() + 25000 });
+$('save').onclick = async () => {
+  const n = night, name = `Auntie Naa, ${n.s.name}, ${n.m} minutes.mp3`; $('save').disabled = true;
+  try {
+    if (window.claude?.use) { const d = await claude.use('downloads'); if (!d) throw { code: 'unavailable' }; await d.save({ filename: name, data: n.blob }) }
+    else { const a = document.createElement('a'); a.href = url; a.download = name; a.click() }
+    say('Saved. The fade is in the file too.');
+  } catch (e) { say(e.code === 'declined' ? 'Not saved.' : e.code === 'rate_limited' ? 'Answer the save question that’s already open, or try again in a moment.' : 'This app can’t save files. Open the page in your browser to save it.'); if (['unavailable', 'host_unavailable', 'not_granted'].includes(e.code)) $('save').dataset.off = '1' }
+  draw();
+};
+for (const ev of ['play', 'pause', 'timeupdate']) audio.addEventListener(ev, draw);
+audio.addEventListener('ended', () => { say('Finished.'); draw() });
+if ('mediaSession' in navigator) { navigator.mediaSession.setActionHandler('play', () => audio.play()); navigator.mediaSession.setActionHandler('pause', () => audio.pause()) }
+draw();
+</script></body></html>
