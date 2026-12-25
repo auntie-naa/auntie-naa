@@ -152,8 +152,8 @@ async function start() {
   draw();
 }
 const say = t => { $('say').textContent = t };
-/* Analytics events for Tag Manager: which sound and which timer, nothing about the person */
-const track = (event, id, m) => window.dataLayer?.push({ event, sound: id, minutes: m });
+/* Analytics events, sent through the Google tag: which sound and which timer, nothing about the person */
+const track = (event, id, m) => window.gtag?.('event', event, { sound: id, minutes: m });
 const clock = t => { t = Math.max(0, Math.round(t)); return t >= 3600 ? `${t / 3600 | 0}:${String((t % 3600) / 60 | 0).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}` : `${t / 60 | 0}:${String(t % 60).padStart(2, '0')}` };
 const loading = () => !night && !audio.paused;
 function draw() {
